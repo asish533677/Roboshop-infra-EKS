@@ -1,5 +1,5 @@
 module "eks" {
-  source = "../../terraform-aws-eks"
+  source = "git::https://github.com/asish533677/terraform_aws_EKS.git"
 
   project     = var.project
   environment = var.environment

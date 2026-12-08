@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shipping
+  namespace: roboshop
+  labels:
+     project: Roboshop
+     tier: backend
+     component: shipping
+     environment: dev
+data:
+  CART_ENDPOINT: {{ .Values.configMap.CART_ENDPOINT}}
+  DB_HOST: {{ .Values.configMap.DB_HOST}}
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: shipping
+   namespace: roboshop
+   labels:
+     project: Roboshop
+     tier: backend
+     component: shipping
+     environment: dev
+spec: 
+   replicas: {{ .Values.deployment.replicas }}
+   selector:
+     matchLabels:
+       project: Roboshop
+       tier: backend
+       component: shipping
+       environment: dev
+   template:
+     metadata:
+       labels:
+        project: Roboshop
+        tier: backend
+        component: shipping
+        environment: dev
+     spec:
+        containers:
+        - name:  shipping
+          image: {{ .Values.deployment.imageName}}:{{ .Values.deployment.imageVersion}}
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: {{ .Values.deployment.resources.requests.cpu }}
+              memory: {{ .Values.deployment.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.deployment.resources.limits.cpu }}
+              memory: {{ .Values.deployment.resources.limits.memory }}
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 10
+          readinessProbe:
+            # httpGet:
+            # path: /health
+            # port: 8080
+            tcpSocket:
+             port: 8080
+            failureThreshold: 2
+            periodSeconds: 10
+            initialDelaySeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            failureThreshold: 2
+            periodSeconds: 10
+            initialDelaySeconds: 15
+          envFrom:
+          - configMapRef:
+              name: shipping

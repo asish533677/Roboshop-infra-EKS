@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: payment
+  namespace: roboshop
+  labels:
+     project: Roboshop
+     tier: backend
+     component: payment
+     environment: dev
+data:
+  CART_HOST: {{ .Values.configMap.CART_HOST}}
+  CART_PORT: {{ .Values.configMap.CART_PORT}}
+  USER_HOST: {{ .Values.configMap.USER_HOST}}
+  USER_PORT: {{ .Values.configMap.USER_PORT}}
+  AMQP_HOST: {{ .Values.configMap.AMQP_HOST}}
+  AMQP_USER: {{ .Values.configMap.AMQP_USER}}
+  AMQP_PASS: {{ .Values.configMap.AMQP_PASS}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: payment
+   namespace: roboshop
+   labels:
+     project: Roboshop
+     tier: backend
+     component: payment
+     environment: dev
+spec: 
+   replicas: {{ .Values.deployment.replicas }}
+   selector:
+     matchLabels:
+       project: Roboshop
+       tier: backend
+       component: payment
+       environment: dev
+   template:
+     metadata:
+       labels:
+        project: Roboshop
+        tier: backend
+        component: payment
+        environment: dev
+     spec:
+        containers:
+        - name:  payment
+          image: {{ .Values.deployment.imageName}}:{{ .Values.deployment.imageVersion}}
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: {{ .Values.deployment.resources.requests.cpu }}
+              memory: {{ .Values.deployment.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.deployment.resources.limits.cpu }}
+              memory: {{ .Values.deployment.resources.limits.memory }}
+          readinessProbe:
+            # httpGet:
+            # path: /health
+            # port: 8080
+            tcpSocket:
+             port: 8080
+            failureThreshold: 2
+            periodSeconds: 10
+            initialDelaySeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            failureThreshold: 2
+            periodSeconds: 10
+            initialDelaySeconds: 15
+          envFrom:
+          - configMapRef:
+              name: payment

@@ -1,0 +1,19 @@
+deployment:
+  replicas: 1
+  imageName: devzonefun/payment
+  imageVersion: 2.0.0
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "150m"
+      memory: "128Mi"
+configMap:
+  CART_HOST: "cart"
+  CART_PORT: "8080"
+  USER_HOST: "user"
+  USER_PORT: "8080"
+  AMQP_HOST: "rabbitmq"
+  AMQP_USER: "roboshop"
+  AMQP_PASS: "roboshop123"

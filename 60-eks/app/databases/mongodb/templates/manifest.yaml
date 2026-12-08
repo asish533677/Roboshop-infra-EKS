@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+   name: mongodb
+   namespace: roboshop
+   labels:
+     project: Roboshop
+     tier: database
+     component: mongodb
+     environment: dev
+   annotations:
+    kubernetes.io/change-cause: {{ .Values.statefulset.changeCause }}
+spec:
+   serviceName: mongodb-headless-service
+   replicas: {{ .Values.statefulset.replicas}}
+   selector:
+      matchLabels:
+        project: Roboshop
+        tier: database
+        component: mongodb
+        environment: dev
+   template:
+      metadata:
+        labels:
+          project: Roboshop
+          tier: database
+          component: mongodb
+          environment: dev
+      spec:
+        containers:
+        - name: mongodb
+          image: {{ .Values.statefulset.imageName}}:{{ .Values.statefulset.imageVersion}}
+          volumeMounts:
+          - name: mongodb
+            mountPath: /data/db
+   volumeClaimTemplates:
+   - metadata:
+       name: mongodb
+     spec:
+       accessModes: ["ReadWriteOnce"]
+       storageClassName: roboshop-ebs
+       resources:
+         requests:
+           storage: 1Gi
+  
+
+
+
+
+      

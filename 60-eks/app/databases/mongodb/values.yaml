@@ -1,0 +1,5 @@
+statefulset:
+  imageName: devzonefun/mongodb
+  imageVersion: 2.0.0
+  replicas: 1
+  changeCause: "Initial deployment of mongodb"

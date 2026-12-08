@@ -1,0 +1,4 @@
+statefulset:
+  replicas: 1
+  imageName: rabbitmq
+  imageVersion: 3

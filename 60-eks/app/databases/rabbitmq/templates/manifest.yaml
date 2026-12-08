@@ -38,8 +38,8 @@ spec:
       - name: rabbitmq
         image: {{ .Values.statefulset.imageName}}:{{ .Values.statefulset.imageVersion}}
         envFrom:
-        - configMapRef:
-            name: rabbitmq
+        - secretRef:
+            name: rabbitmq-secret
         volumeMounts:
         - name: rabbitmq
           mountPath: /var/lib/rabbitmq

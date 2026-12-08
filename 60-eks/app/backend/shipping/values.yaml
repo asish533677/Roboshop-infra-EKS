@@ -9,3 +9,6 @@ deployment:
     limits:
       cpu: "150m"
       memory: "128Mi"
+configMap:
+  CART_ENDPOINT: "cart:8080"
+  DB_HOST: "roboshop-dev.cwzk6uemar1c.us-east-1.rds.amazonaws.com"

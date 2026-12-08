@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cart
+  namespace: roboshop
+  labels:
+    project: Roboshop
+    tier: backend
+    component: cart
+    environment: dev 
+data:
+  REDIS_HOST: {{ .Values.configMap.REDIS_HOST }}
+  CATALOGUE_HOST: {{ .Values.configMap.CATALOGUE_HOST }}
+  CATALOGUE_PORT: {{ .Values.configMap.CATALOGUE_PORT }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cart
+  namespace: roboshop
+  labels:
+    project: Roboshop
+    tier: backend
+    component: cart
+    environment: dev 
+spec:
+  replicas: {{ .Values.deployment.replicas }}
+  selector: 
+    matchLabels:
+      project: Roboshop
+      tier: backend
+      component: cart
+      environment: dev 
+  template:
+    metadata:
+      labels:
+        project: Roboshop
+        tier: backend
+        component: cart
+        environment: dev 
+    spec:
+      containers:
+      - name: cart
+        image: {{ .Values.deployment.imageName}}:{{ .Values.deployment.imageVersion}}
+        imagePullPolicy: Always
+        resources:
+          requests:
+            cpu: {{ .Values.deployment.resources.requests.cpu }}
+            memory: {{ .Values.deployment.resources.requests.memory }}
+          limits:
+            cpu: {{ .Values.deployment.resources.limits.cpu }}
+            memory: {{ .Values.deployment.resources.limits.memory }}
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          failureThreshold: 2
+          periodSeconds: 10
+          initialDelaySeconds: 15
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          failureThreshold: 2
+          periodSeconds: 10
+          initialDelaySeconds: 15
+        envFrom:
+         - configMapRef:
+             name: cart

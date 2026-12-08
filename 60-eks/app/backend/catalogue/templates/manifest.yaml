@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalogue
+  namespace: roboshop
+  labels:
+     project: Roboshop
+     tier: backend
+     component: catalogue
+     environment: dev
+data:
+  MONGO: "true"
+  MONGO_URL: {{ .Values.configMap.MONGO_URL }}    #"mongodb://mongodb:27017/catalogue"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+   name: catalogue
+   namespace: roboshop
+   labels:
+     project: Roboshop
+     tier: backend
+     component: catalogue
+     environment: dev
+spec: 
+   replicas: {{ .Values.deployment.replicas }}
+   selector:
+     matchLabels:
+       project: Roboshop
+       tier: backend
+       component: catalogue
+       environment: dev
+   template:
+     metadata:
+       labels:
+        project: Roboshop
+        tier: backend
+        component: catalogue
+        environment: dev
+     spec:
+        containers:
+        - name: catalogue
+          image: {{ .Values.deployment.imageName}}:{{ .Values.deployment.imageVersion }}
+          imagePullPolicy: Always
+          resources:
+            requests:
+              cpu: {{ .Values.deployment.resources.requests.cpu }}
+              memory: {{ .Values.deployment.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.deployment.resources.limits.cpu }}
+              memory: {{ .Values.deployment.resources.limits.memory }}
+          readinessProbe:
+            # httpGet:
+            # path: /health
+            # port: 8080
+            tcpSocket:
+             port: 8080
+            failureThreshold: 2
+            periodSeconds: 10
+            initialDelaySeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            failureThreshold: 2
+            periodSeconds: 10
+            initialDelaySeconds: 15
+          envFrom:
+          - configMapRef:
+              name: catalogue

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: catalogue
+description: helm chart for catalogue manifest files
+version: 0.0.1 #chart version
+appVersion: 1.0.0 #application version

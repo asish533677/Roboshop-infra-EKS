@@ -9,3 +9,5 @@ deployment:
     limits:
       cpu: "150m"
       memory: "128Mi"
+ingress:
+  host: roboshop-dev.devzone.fun

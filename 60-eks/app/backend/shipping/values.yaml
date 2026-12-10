@@ -4,11 +4,11 @@ deployment:
   imageVersion: 2.0.0
   resources:
     requests:
-      cpu: "100m"
+      cpu: "250m"
       memory: "128Mi"
     limits:
-      cpu: "150m"
-      memory: "128Mi"
+      cpu: "500"
+      memory: "512Mi"
 configMap:
   CART_ENDPOINT: "cart:8080"
   DB_HOST: "roboshop-dev.cwzk6uemar1c.us-east-1.rds.amazonaws.com"

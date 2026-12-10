@@ -9,8 +9,8 @@ metadata:
     component: user
     environment: dev 
 data:
-  REDIS_URL: {{ .Values.configMap.redisUrl }}  #"redis://redis:6379"
-  MONGO_URL: {{ .Values.configMap.mongoUrl }} #"mongodb://mongodb:27017/users"
+  REDIS_URL: {{ .Values.configMap.REDISURL }}  #"redis://redis:6379"
+  MONGO_URL: {{ .Values.configMap.MONGOURL }} #"mongodb://mongodb:27017/users"
 ---
 apiVersion: apps/v1
 kind: Deployment

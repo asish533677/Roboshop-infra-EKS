@@ -39,7 +39,7 @@ spec:
         environment: dev 
     spec:
       containers:
-      - name: cart
+      - name: user
         image: {{ .Values.deployment.imageName}}:{{ .Values.deployment.imageVersion}}
         imagePullPolicy: Always
         resources:

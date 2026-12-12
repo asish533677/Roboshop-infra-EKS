@@ -7,7 +7,7 @@ terraform {
   }
 
   backend "s3" {
-    bucket  = "remote-bucketdemo" # Replace with your unique bucket name
+    bucket  = "terraform-roboshop-k8s" # Replace with your unique bucket name
     key     = "terraform-eks-eks"
     region  = "us-east-1"
     encrypt = true

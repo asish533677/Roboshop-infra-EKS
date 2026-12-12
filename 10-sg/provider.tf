@@ -6,7 +6,7 @@ terraform {
         }
     }
     backend "s3" {
-    bucket = "remote-bucketdemo"
+    bucket = "terraform-roboshop-k8s"
     key    = "terraform-eks-sg"
     region = "us-east-1"
     encrypt = true
